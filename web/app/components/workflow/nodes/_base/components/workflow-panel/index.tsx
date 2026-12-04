@@ -41,6 +41,7 @@ import {
 import { useHooksStore } from '@/app/components/workflow/hooks-store/store'
 import { NodeActionsMenu } from '@/app/components/workflow/node-actions-menu'
 import Split from '@/app/components/workflow/nodes/_base/components/split'
+import { OldVersionLabel } from '@/app/components/workflow/nodes/human-input/old-version-label'
 import { useSetWorkflowNodePanelWidth } from '@/app/components/workflow/persistence/local-storage-options'
 import { useLogs } from '@/app/components/workflow/run/hooks'
 import SpecialResultPanel from '@/app/components/workflow/run/special-result-panel'
@@ -270,29 +271,39 @@ const BasePanel: FC<BasePanelProps> = ({ id, data, children }) => {
   const nodeMetaType = getNodeCatalogType(data)
   const isSupportSingleRun = canRunBySingle(data.type, isChildNode)
 
-  const hasClickRunning = useRef(false)
+  const [hasClickRunning, setHasClickRunning] = useState(
+    () => data._singleRunningStatus === NodeRunningStatus.Running,
+  )
   const [isPaused, setIsPaused] = useState(false)
+  const [prevId, setPrevId] = useState(id)
+  const [prevData, setPrevData] = useState(data)
 
-  useEffect(() => {
-    hasClickRunning.current = false
-    // oxlint-disable-next-line eslint-react/set-state-in-effect -- Reset pause UI when the selected node, execution status, or panel tab changes outside this component.
-    setIsPaused(false)
-  }, [id])
+  let nextHasClickRunning = hasClickRunning
+  let nextIsPaused = isPaused
 
-  useEffect(() => {
+  if (prevId !== id) {
+    setPrevId(id)
+    nextHasClickRunning = false
+    nextIsPaused = false
+  }
+
+  if (prevId !== id || prevData !== data) {
+    setPrevData(data)
     if (data._singleRunningStatus === NodeRunningStatus.Running) {
-      hasClickRunning.current = true
-      // oxlint-disable-next-line eslint-react/set-state-in-effect -- Reset pause UI when the selected node, execution status, or panel tab changes outside this component.
-      setIsPaused(false)
+      nextHasClickRunning = true
+      nextIsPaused = false
     } else if (
       data._isSingleRun &&
       data._singleRunningStatus === undefined &&
-      hasClickRunning.current
+      nextHasClickRunning
     ) {
-      setIsPaused(true)
-      hasClickRunning.current = false
+      nextIsPaused = true
+      nextHasClickRunning = false
     }
-  }, [data])
+  }
+
+  if (nextHasClickRunning !== hasClickRunning) setHasClickRunning(nextHasClickRunning)
+  if (nextIsPaused !== isPaused) setIsPaused(nextIsPaused)
 
   const updateNodeRunningStatus = useCallback(
     (status: NodeRunningStatus) => {
@@ -344,18 +355,23 @@ const BasePanel: FC<BasePanelProps> = ({ id, data, children }) => {
     isPaused,
   })
   const externalRun = isExternalAgentWorkflowPreviewData(data) ? data : undefined
+  const externalBindingEpoch = externalRun
+    ? (externalRun.agent_binding?.binding_epoch ?? null)
+    : undefined
   useExternalAgentSingleRunCompletion({
     resource,
     nodeId: id,
+    bindingEpoch: externalBindingEpoch,
     executionId: externalRun?._externalSingleRunExecutionId,
     createdAt: externalRun?._externalSingleRunCreatedAt,
     onCompleted: completeExternalRun,
   })
 
-  useEffect(() => {
-    // oxlint-disable-next-line eslint-react/set-state-in-effect -- Reset pause UI when the selected node, execution status, or panel tab changes outside this component.
+  const [prevTabType, setPrevTabType] = useState(tabType)
+  if (prevTabType !== tabType) {
+    setPrevTabType(tabType)
     setIsPaused(false)
-  }, [tabType])
+  }
 
   useEffect(() => {
     if (pendingNodePanelFocusId !== id || !containerRef.current) return
@@ -514,7 +530,7 @@ const BasePanel: FC<BasePanelProps> = ({ id, data, children }) => {
           aria-label={`${data.title} ${t(($) => $['panel.nodePanel'], { ns: 'workflow' })}`}
           tabIndex={-1}
           className={cn(
-            'flex h-full flex-col rounded-2xl border-[0.5px] border-components-panel-border bg-components-panel-bg shadow-lg focus-visible:ring-2 focus-visible:ring-state-accent-solid focus-visible:outline-hidden focus-visible:ring-inset',
+            'flex h-full flex-col rounded-2xl border-[0.5px] border-components-panel-border bg-components-panel-bg shadow-lg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-state-accent-solid focus-visible:outline-solid',
             isSingleRunPanelVisible ? 'overflow-hidden' : 'overflow-y-auto',
           )}
           style={{
@@ -572,7 +588,7 @@ const BasePanel: FC<BasePanelProps> = ({ id, data, children }) => {
           aria-label={`${data.title} ${t(($) => $['panel.nodePanel'], { ns: 'workflow' })}`}
           tabIndex={-1}
           className={cn(
-            'flex h-full flex-col rounded-2xl border-[0.5px] border-components-panel-border bg-components-panel-bg shadow-lg focus-visible:ring-2 focus-visible:ring-state-accent-solid focus-visible:outline-hidden focus-visible:ring-inset',
+            'flex h-full flex-col rounded-2xl border-[0.5px] border-components-panel-border bg-components-panel-bg shadow-lg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-state-accent-solid focus-visible:outline-solid',
             isSingleRunPanelVisible ? 'overflow-hidden' : 'overflow-y-auto',
           )}
           style={{
@@ -648,7 +664,7 @@ const BasePanel: FC<BasePanelProps> = ({ id, data, children }) => {
         tabIndex={-1}
         value={tabType}
         onValueChange={(selectedValue) => setTabType(selectedValue)}
-        className="relative flex h-full flex-col overflow-hidden rounded-2xl border-[0.5px] border-components-panel-border bg-components-panel-bg shadow-lg transition-[width] ease-linear focus-visible:ring-2 focus-visible:ring-state-accent-solid focus-visible:outline-hidden focus-visible:ring-inset"
+        className="relative flex h-full flex-col overflow-hidden rounded-2xl border-[0.5px] border-components-panel-border bg-components-panel-bg shadow-lg transition-[width] ease-linear focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-state-accent-solid focus-visible:outline-solid"
         style={
           {
             width: `${nodePanelWidth}px`,
@@ -657,6 +673,7 @@ const BasePanel: FC<BasePanelProps> = ({ id, data, children }) => {
         }
       >
         <NodePanelEditingFrame editor={latestEditor} />
+        <OldVersionLabel data={data} compact />
         <div className="shrink-0 border-b-[0.5px] border-divider-regular bg-components-panel-bg">
           <div className="flex items-center px-4 pt-4 pb-1">
             {!isStartPlaceholderPanel && (
@@ -822,7 +839,10 @@ const BasePanel: FC<BasePanelProps> = ({ id, data, children }) => {
         {!isStartPlaceholderPanel && (
           <TabsPanel value={TabType.lastRun} className="flex flex-1 flex-col overflow-y-auto">
             <LastRun
+              key={externalBindingEpoch ?? undefined}
               nodeId={id}
+              externalAgentId={externalRun?.agent_binding?.agent_id}
+              externalBindingEpoch={externalBindingEpoch}
               pendingExternalExecutionId={externalRun?._externalSingleRunExecutionId}
               canSingleRun={isSupportSingleRun}
               runningStatus={runningStatus}

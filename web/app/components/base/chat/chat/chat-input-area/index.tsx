@@ -5,6 +5,7 @@ import type { InputForm } from '../type'
 import type { FileUpload } from '@/app/components/base/features/types'
 import type { SpeechToTextTarget } from '@/app/components/base/voice-input/types'
 import { cn } from '@langgenius/dify-ui/cn'
+import { FileDrop } from '@langgenius/dify-ui/file-drop'
 import { Infotip, InfotipContent, InfotipTrigger } from '@langgenius/dify-ui/infotip'
 import { noop } from 'es-toolkit/function'
 import { decode } from 'html-entities'
@@ -12,7 +13,6 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from
 import { useTranslation } from 'react-i18next'
 import Textarea from 'react-textarea-autosize'
 import FeatureBar from '@/app/components/base/features/new-feature-panel/feature-bar'
-import { FileDrop } from '@/app/components/base/file-drop'
 import { FileListInChatInput } from '@/app/components/base/file-uploader/file-uploader-in-chat-input/file-list'
 import { useFile } from '@/app/components/base/file-uploader/hooks'
 import { FileContextProvider } from '@/app/components/base/file-uploader/provider'
@@ -259,6 +259,11 @@ const ChatInputArea = ({
   const handleHideVoiceInput = useCallback(() => {
     setShowVoiceInput(false)
   }, [])
+  const shouldAutoFocusRef = useRef(Boolean(autoFocus && !disabled))
+  useLayoutEffect(() => {
+    if (shouldAutoFocusRef.current) textareaRef.current?.focus()
+  }, [textareaRef])
+
   useLayoutEffect(() => {
     const returnFocusElement = voiceInputReturnFocusRef.current
     if (showVoiceInput || !returnFocusElement) return
@@ -360,8 +365,6 @@ const ChatInputArea = ({
                         ),
                       )
                 }
-                // oxlint-disable-next-line jsx-a11y/no-autofocus -- Existing chat behavior focuses the composer as soon as it opens.
-                autoFocus={autoFocus && !disabled}
                 minRows={1}
                 value={query}
                 onChange={(e) => {

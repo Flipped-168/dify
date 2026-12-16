@@ -115,14 +115,6 @@
       "count": 2
     }
   },
-  "web/__tests__/base/prompt-editor-flow.test.tsx": {
-    "react/hooks": {
-      "count": 1
-    },
-    "react/immutability": {
-      "count": 1
-    }
-  },
   "web/__tests__/billing/pricing-modal-flow.test.tsx": {
     "eslint-react/use-state": {
       "count": 1
@@ -453,11 +445,6 @@
       "count": 1
     }
   },
-  "web/app/components/app/configuration/config-var/index.tsx": {
-    "react/hooks": {
-      "count": 1
-    }
-  },
   "web/app/components/app/configuration/config/agent/agent-tools/index.tsx": {
     "react/no-array-index-key": {
       "count": 1
@@ -534,11 +521,8 @@
     }
   },
   "web/app/components/app/configuration/debug/debug-with-multiple-model/chat-item.tsx": {
-    "react/hooks": {
-      "count": 1
-    },
     "typescript/no-explicit-any": {
-      "count": 5
+      "count": 4
     },
     "typescript/no-floating-promises": {
       "count": 1
@@ -550,11 +534,8 @@
     }
   },
   "web/app/components/app/configuration/debug/debug-with-multiple-model/text-generation-item.tsx": {
-    "react/hooks": {
-      "count": 1
-    },
     "typescript/no-explicit-any": {
-      "count": 8
+      "count": 7
     },
     "typescript/no-floating-promises": {
       "count": 1
@@ -572,11 +553,8 @@
     }
   },
   "web/app/components/app/configuration/debug/hooks.tsx": {
-    "react/hooks": {
-      "count": 1
-    },
     "typescript/no-explicit-any": {
-      "count": 2
+      "count": 1
     }
   },
   "web/app/components/app/configuration/debug/index.tsx": {
@@ -860,7 +838,7 @@
       "count": 1
     },
     "typescript/no-explicit-any": {
-      "count": 6
+      "count": 4
     },
     "typescript/no-misused-promises": {
       "count": 2
@@ -1581,9 +1559,6 @@
     }
   },
   "web/app/components/base/prompt-editor/plugins/context-block/component.tsx": {
-    "react/hooks": {
-      "count": 1
-    },
     "react/no-object-type-as-default-prop": {
       "count": 1
     }
@@ -1609,9 +1584,6 @@
     }
   },
   "web/app/components/base/prompt-editor/plugins/history-block/component.tsx": {
-    "react/hooks": {
-      "count": 1
-    },
     "react/no-object-type-as-default-prop": {
       "count": 1
     }
@@ -1671,14 +1643,6 @@
     },
     "react/no-object-type-as-default-prop": {
       "count": 1
-    }
-  },
-  "web/app/components/base/prompt-editor/plugins/update-block.tsx": {
-    "react/hooks": {
-      "count": 2
-    },
-    "typescript/no-explicit-any": {
-      "count": 2
     }
   },
   "web/app/components/base/prompt-editor/plugins/workflow-variable-block/component.tsx": {
@@ -2094,11 +2058,6 @@
       "count": 1
     }
   },
-  "web/app/components/datasets/documents/detail/completed/child-segment-detail.tsx": {
-    "react/hooks": {
-      "count": 1
-    }
-  },
   "web/app/components/datasets/documents/detail/completed/child-segment-list.tsx": {
     "dify/prefer-react-component": {
       "count": 1
@@ -2119,11 +2078,6 @@
   },
   "web/app/components/datasets/documents/detail/completed/common/empty.tsx": {
     "react/no-array-index-key": {
-      "count": 1
-    }
-  },
-  "web/app/components/datasets/documents/detail/completed/common/regeneration-modal.tsx": {
-    "react/hooks": {
       "count": 1
     }
   },
@@ -2166,11 +2120,6 @@
     },
     "typescript/no-misused-promises": {
       "count": 2
-    }
-  },
-  "web/app/components/datasets/documents/detail/completed/segment-detail.tsx": {
-    "react/hooks": {
-      "count": 1
     }
   },
   "web/app/components/datasets/documents/detail/completed/skeleton/full-doc-list-skeleton.tsx": {
@@ -3397,9 +3346,6 @@
     }
   },
   "web/app/components/rag-pipeline/components/rag-pipeline-children.tsx": {
-    "react/hooks": {
-      "count": 1
-    },
     "typescript/no-misused-promises": {
       "count": 1
     }
@@ -3417,14 +3363,6 @@
       "count": 2
     },
     "typescript/no-misused-promises": {
-      "count": 1
-    }
-  },
-  "web/app/components/rag-pipeline/components/rag-pipeline-header/run-mode.tsx": {
-    "react/hooks": {
-      "count": 1
-    },
-    "typescript/no-explicit-any": {
       "count": 1
     }
   },
@@ -3570,11 +3508,6 @@
       "count": 4
     }
   },
-  "web/app/components/snippets/components/snippet-header/run-mode.tsx": {
-    "react/hooks": {
-      "count": 1
-    }
-  },
   "web/app/components/snippets/components/snippet-main.tsx": {
     "react/exhaustive-effect-dependencies": {
       "count": 1
@@ -3704,9 +3637,6 @@
     }
   },
   "web/app/components/workflow-app/components/workflow-children.tsx": {
-    "react/hooks": {
-      "count": 1
-    },
     "typescript/no-explicit-any": {
       "count": 2
     },
@@ -3725,11 +3655,6 @@
   "web/app/components/workflow-app/components/workflow-main.tsx": {
     "dify/feature-boundary": {
       "count": 3
-    }
-  },
-  "web/app/components/workflow-app/hooks/__tests__/use-DSL.spec.ts": {
-    "react/hooks": {
-      "count": 1
     }
   },
   "web/app/components/workflow-app/hooks/__tests__/use-workflow-refresh-draft.spec.tsx": {
@@ -5713,9 +5638,6 @@
     }
   },
   "web/features/agent-v2/external-agent/workflow-preview/__tests__/preview-browser-canvas.tsx": {
-    "react/hooks": {
-      "count": 1
-    },
     "typescript/no-misused-promises": {
       "count": 1
     }

@@ -313,8 +313,9 @@ function EditCustomCollectionModalContent({
                   <IconPickerContent enableImageUpload={false} />
                 </IconPicker>
                 <Input
+                  size="lg"
                   id={providerNameInputId}
-                  className="h-10 grow"
+                  className="grow"
                   placeholder={t(($) => $['createTool.toolNamePlaceHolder'], {
                     ns: 'tools',
                   })}
@@ -443,10 +444,11 @@ function EditCustomCollectionModalContent({
 
             {/* Labels */}
             <div>
-              <div className="py-2 system-sm-medium text-text-primary">
-                {t(($) => $['createTool.toolInput.label'], { ns: 'tools' })}
-              </div>
-              <LabelSelector value={labels} onChange={handleLabelSelect} />
+              <LabelSelector
+                label={t(($) => $['createTool.toolInput.label'], { ns: 'tools' })}
+                value={labels}
+                onChange={handleLabelSelect}
+              />
             </div>
 
             {/* Privacy Policy */}
@@ -458,6 +460,7 @@ function EditCustomCollectionModalContent({
                 {t(($) => $['createTool.privacyPolicy'], { ns: 'tools' })}
               </label>
               <Input
+                size="lg"
                 id={privacyPolicyInputId}
                 value={customCollection.privacy_policy}
                 onChange={(e) => {
@@ -466,7 +469,7 @@ function EditCustomCollectionModalContent({
                   })
                   setCustomCollection(newCollection)
                 }}
-                className="h-10 grow"
+                className="grow"
                 placeholder={t(($) => $['createTool.privacyPolicyPlaceholder'], {
                   ns: 'tools',
                 })}
@@ -481,6 +484,7 @@ function EditCustomCollectionModalContent({
                 {t(($) => $['createTool.customDisclaimer'], { ns: 'tools' })}
               </label>
               <Input
+                size="lg"
                 id={customDisclaimerInputId}
                 value={customCollection.custom_disclaimer}
                 onChange={(e) => {
@@ -489,7 +493,7 @@ function EditCustomCollectionModalContent({
                   })
                   setCustomCollection(newCollection)
                 }}
-                className="h-10 grow"
+                className="grow"
                 placeholder={t(($) => $['createTool.customDisclaimerPlaceholder'], {
                   ns: 'tools',
                 })}

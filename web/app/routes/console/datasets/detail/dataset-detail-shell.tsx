@@ -3,13 +3,12 @@ import type { ReactNode } from 'react'
 import { cn } from '@langgenius/dify-ui/cn'
 import { useQuery } from '@tanstack/react-query'
 import { useAtomValue } from 'jotai'
-import { memo, useEffect, useMemo } from 'react'
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router'
 import { LoadingPlaceholder } from '@/app/components/base/loading-placeholder'
 import DatasetDetailContext from '@/context/dataset-detail'
 import { permissionContextAtom, permissionContextLoadingAtom } from '@/context/permission-state'
-import { ContextSelectorProvider } from '@/context/selector-provider'
 import { currentWorkspaceLoadingAtom } from '@/context/workspace-state'
 import useDocumentTitle from '@/hooks/use-document-title'
 import { consoleQuery } from '@/service/console'
@@ -93,10 +92,7 @@ const DatasetDetailLayout = (props: IAppDetailLayoutProps) => {
     }),
   )
   const shouldRedirect = shouldRedirectToDatasetList(error)
-  const datasetACLCapabilities = useMemo(
-    () => getDatasetACLCapabilities(datasetRes, permissionContext),
-    [datasetRes, permissionContext],
-  )
+  const datasetACLCapabilities = getDatasetACLCapabilities(datasetRes, permissionContext)
   const isAccessConfigPath = pathname.endsWith('/access-config')
   const isHitTestingPath = pathname.endsWith('/hitTesting')
   const isEvaluationPath = pathname.endsWith('/evaluation')
@@ -127,6 +123,11 @@ const DatasetDetailLayout = (props: IAppDetailLayoutProps) => {
     void navigate(getDatasetRedirectionPath(datasetRes, datasetACLCapabilities), { replace: true })
   }, [datasetACLCapabilities, datasetRes, navigate, shouldRedirectUnauthorizedRoute])
 
+  const datasetDetailContextValue = {
+    dataset: datasetRes,
+    mutateDatasetRes,
+  }
+
   const isPipelinePage =
     pathname.endsWith('/pipeline') || pathname.includes('/create-from-pipeline')
   const shouldShowLoading =
@@ -151,14 +152,7 @@ const DatasetDetailLayout = (props: IAppDetailLayoutProps) => {
         !isPipelinePage && 'pe-1 pt-1 pb-1',
       )}
     >
-      <ContextSelectorProvider
-        context={DatasetDetailContext}
-        value={{
-          indexingTechnique: datasetRes?.indexing_technique ?? undefined,
-          dataset: datasetRes,
-          mutateDatasetRes,
-        }}
-      >
+      <DatasetDetailContext value={datasetDetailContextValue}>
         <div
           className={cn(
             'min-w-0 grow overflow-clip bg-components-panel-bg',
@@ -167,7 +161,7 @@ const DatasetDetailLayout = (props: IAppDetailLayoutProps) => {
         >
           {children}
         </div>
-      </ContextSelectorProvider>
+      </DatasetDetailContext>
     </div>
   )
 
@@ -178,4 +172,4 @@ const DatasetDetailLayout = (props: IAppDetailLayoutProps) => {
     </div>
   )
 }
-export default memo(DatasetDetailLayout)
+export default DatasetDetailLayout

@@ -4,6 +4,8 @@ import { getMatchedRouteTitle } from '../routes/handle'
 import { appRoutes } from '../routes/router'
 import { resolveRouteTitle } from '../routes/title'
 
+vi.mock('@/i18n/locale-files', () => import('@/test/locale-files'))
+
 async function resolveTitleAt(url: string) {
   const parsed = new URL(url, 'http://localhost')
   const matches = matchRoutes(appRoutes, parsed.pathname) ?? []
@@ -49,6 +51,7 @@ describe('fixed route titles', () => {
     ['/my-apps', 'My apps'],
     ['/chat/token-1/migrate-conversations', 'Earlier data'],
     ['/create-workspace', 'Create a workspace'],
+    ['/log-exports/ws-1/workflow/app-1/task-1', 'Export logs'],
     ['/marketplace', 'Marketplace'],
     ['/skills', 'Skills'],
   ])('provides the localized title for %s', async (pathname, expectedTitle) => {

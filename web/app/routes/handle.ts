@@ -6,7 +6,7 @@ export type RouteGroup = 'auth' | 'console' | 'end-user' | 'human-input' | 'weba
 
 export type StartupShellKind = 'auth' | 'main' | 'detail' | 'none'
 
-export type I18nPreloadKind = 'bundle' | 'namespaces' | 'none'
+export type I18nPreloadKind = 'bundle' | 'none'
 
 export type StartupShellPolicy = {
   readonly shell?: StartupShellKind
@@ -41,7 +41,6 @@ export type RouteManifestNode = {
 }
 
 export type RouteManifest = {
-  readonly serverRouteSegments: readonly string[]
   readonly routes: readonly RouteManifestNode[]
 }
 
